@@ -1,0 +1,28 @@
+﻿=== VERIFICACION LEAN 4.36.0 + MATHLIB (SERIE, LEAN_NUM_THREADS=1, -j 1) ===
+FECHA_LOCAL_HONDA: 2026-12-19 19:56:42
+ARCHIVO_1: Teorema1176ObstruccionM0Nueve.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_82.obstruccion_cuadratica_primo_divide_G_m0_nueve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_1: 0
+
+ARCHIVO_2: Teorema1176ObstruccionM0NueveVerificado.lean
+'CuadradosMagicos3x3.Teorema1176.obstruccion_cuadratica_primo_divide_G_m0_nueve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema1176.refinamiento_raiz_explicita_y_no_dvd_L0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema1176.exclusiones_escalera_5_29_37_41' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema1176.generalizacion_obstruccion_cuadratica_m0_nueve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema1176.necesidad_hipotesis_teorema_1176' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema1176.teorema_1176_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+
+LEAN_ACTIVOS: 0

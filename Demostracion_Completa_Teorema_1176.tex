@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{Demostraci\'on Completa del Teorema \#1176 de MILO:\\
+Obstrucci\'on Cuadr\'atica Universal para Primos Divisores de $G$ en $m_0 = 9$, Ra\'iz Expl\'icita y Escalera de Escape $\{5, 29, 37, 41\}$\\[0.35em]
+\large Teorema \#1176 del \'Indice Maestro de MILO (\texttt{obstruccion\_cuadratica\_primo\_divide\_G\_m0\_nueve})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{19 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on paso a paso, detallada y autocontenida del \textbf{Teorema \#1176 del \'Indice Maestro de MILO} (\path{obstruccion_cuadratica_primo_divide_G_m0_nueve}), perteneciente a la Secci\'on 8.82 del Nivel 3 (\path{FORMAL_N3/EscaleraEscapeM0NueveYUno_8_82.lean}, l\'ineas 60--85), dentro de la investigaci\'on de MILO sobre el cuadrado m\'agico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales a $3E$, entradas distintas dos a dos y primitividad).
+
+\paragraph{Enunciado completo del Teorema \#1176 y de sus cuatro motores estructurales.}
+Sean $p, G, L_0, N_* \in \mathbb{N}$ tales que:
+\begin{enumerate}
+  \item[(H1)] $p$ es primo, $p \ne 2$ y $p \ne 17$.
+  \item[(H2)] $G^2 + 8 L_0^2 = 289 N_*$.
+  \item[(H3)] $\mathrm{Nat.Coprime}(G, N_*)$ (es decir, $\gcd(G, N_*) = 1$).
+  \item[(H4)] $p \mid G$.
+\end{enumerate}
+Demostramos:
+\begin{enumerate}
+  \item \textbf{Teorema \#1176 (\path{obstruccion_cuadratica_primo_divide_G_m0_nueve}):} en $\mathbb{Z}/p\mathbb{Z}$ se cumplen $\mathrm{IsSquare}(2 N_*)$ y $N_* \ne 0$.
+  \item \textbf{Motor 1 (\path{refinamiento_raiz_explicita_y_no_dvd_L0}):} existe $r \in \mathbb{Z}/p\mathbb{Z}$ tal que $17 r = 4 L_0$, $r^2 = 2 N_*$ y $r \ne 0$, y adem\'as $p \nmid L_0$.
+  \item \textbf{Motor 2 (\path{exclusiones_escalera_5_29_37_41}):} bajo (H2) y (H3), se tienen las cuatro implicaciones de exclusi\'on sobre $\{5, 29, 37, 41\}$:
+  \begin{align*}
+    \mathrm{IsSquare}(N_* \bmod 5) &\implies 5 \nmid G, &
+    \mathrm{IsSquare}(N_* \bmod 29) &\implies 29 \nmid G,\\
+    \mathrm{IsSquare}(N_* \bmod 37) &\implies 37 \nmid G, &
+    \neg\mathrm{IsSquare}(N_* \bmod 41) &\implies 41 \nmid G.
+  \end{align*}
+  \item \textbf{Motor 3 (\path{generalizacion_obstruccion_cuadratica_m0_nueve}):} para todo primo $p$ y todo $c \in \mathbb{N}$ con $p \nmid c$, si $G^2 + 8 L_0^2 = c^2 N_*$, $\mathrm{Nat.Coprime}(G, N_*)$ y $p \mid G$, entonces $\mathrm{IsSquare}(2 N_* \bmod p)$ y $(N_* : \mathbb{Z}/p\mathbb{Z}) \ne 0$.
+  \item \textbf{Motor 4 (\path{necesidad_hipotesis_teorema_1176}):} testigos exactos que muestran la necesidad estricta de $p \ne 17$ y de $\mathrm{Nat.Coprime}(G, N_*)$.
+\end{enumerate}
+
+\paragraph{Delimitaci\'on honesta del alcance.}
+La demostraci\'on certifica de manera incondicional el Teorema \#1176 y sus cuatro motores dentro de la Secci\'on 8.82 de $N_3$. No implica por s\'i sola el cierre global de $N_3$ ni resuelve el problema abierto $9/9$ estrictamente positivo para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: No anulaci\'on de $N_*$ y de $c$ en el cuerpo $\mathbb{Z}/p\mathbb{Z}$}
+
+Dado un primo $p$, la estructura algebraica $\mathbb{Z}/p\mathbb{Z}$ es un cuerpo finito. Recordamos la caracterizaci\'on elemental de anulaci\'on en $\mathbb{Z}/p\mathbb{Z}$ para cualquier natural $m \in \mathbb{N}$ (\path{ZMod.natCast_eq_zero_iff}):
+\[
+  (m : \mathbb{Z}/p\mathbb{Z}) = 0 \iff p \mid m.
+\]
+
+\paragraph{Paso 1.1 (Prueba de $(N_* : \mathbb{Z}/p\mathbb{Z}) \ne 0$).}
+Supongamos por reducci\'on al absurdo que $(N_* : \mathbb{Z}/p\mathbb{Z}) = 0$. Entonces $p \mid N_*$. Como por (H4) tambi\'en $p \mid G$, la propiedad universal del m\'aximo com\'un divisor da
+\[
+  p \mid \gcd(G, N_*).
+\]
+Por (H3), $\gcd(G, N_*) = 1$, de donde $p \mid 1$. Esto contradice el hecho de que $p$ es primo ($p \ge 2$). Por tanto $p \nmid N_*$, y en consecuencia $(N_* : \mathbb{Z}/p\mathbb{Z}) \ne 0$.
+
+\paragraph{Paso 1.2 (Prueba de $(c : \mathbb{Z}/p\mathbb{Z}) \ne 0$ y casos particulares $c = 17$, $p \ne 2$).}
+En el caso general del Motor 3, la hip\'otesis $p \nmid c$ implica inmediatamente $(c : \mathbb{Z}/p\mathbb{Z}) \ne 0$. En el caso particular $c = 17$ del Teorema \#1176: si $(17 : \mathbb{Z}/p\mathbb{Z}) = 0$, entonces $p \mid 17$. Como $17$ es primo y $p \ne 1$ (por ser $p$ primo), el \'unico divisor distinto de $1$ de $17$ es $17$ mismo, es decir $p = 17$, contradiciendo $p \ne 17$. Luego $(17 : \mathbb{Z}/p\mathbb{Z}) \ne 0$.
+
+Del mismo modo, como $2$ es primo, $p \ne 1$ y $p \ne 2$, no puede cumplirse $p \mid 2$, por lo que $(2 : \mathbb{Z}/p\mathbb{Z}) \ne 0$.
+
+\section{Paso 2: Demostraci\'on del Teorema \#1176 y de su forma general (Motor 3)}
+
+Sea $G^2 + 8 L_0^2 = c^2 N_*$ en $\mathbb{N}$ con $p$ primo, $p \nmid c$, $\mathrm{Nat.Coprime}(G, N_*)$ y $p \mid G$. Por el Paso 1 tenemos $(N_* : \mathbb{Z}/p\mathbb{Z}) \ne 0$ y $(c : \mathbb{Z}/p\mathbb{Z}) \ne 0$.
+
+Aplicando el homomorfismo de anillos $\mathbb{N} \to \mathbb{Z}/p\mathbb{Z}$ a la igualdad $G^2 + 8 L_0^2 = c^2 N_*$ resulta
+\[
+  (G : \mathbb{Z}/p\mathbb{Z})^2 + 8 (L_0 : \mathbb{Z}/p\mathbb{Z})^2 = (c : \mathbb{Z}/p\mathbb{Z})^2 (N_* : \mathbb{Z}/p\mathbb{Z}).
+\]
+Como $p \mid G$, se cumple $(G : \mathbb{Z}/p\mathbb{Z}) = 0$, luego
+\begin{equation}\label{eq:modp_base}
+  8 (L_0 : \mathbb{Z}/p\mathbb{Z})^2 = (c : \mathbb{Z}/p\mathbb{Z})^2 (N_* : \mathbb{Z}/p\mathbb{Z}) \quad \text{en } \mathbb{Z}/p\mathbb{Z}.
+\end{equation}
+Definimos el candidato a ra\'iz en el cuerpo $\mathbb{Z}/p\mathbb{Z}$:
+\[
+  r = \frac{4 (L_0 : \mathbb{Z}/p\mathbb{Z})}{(c : \mathbb{Z}/p\mathbb{Z})} \in \mathbb{Z}/p\mathbb{Z}.
+\]
+Calculamos $r \cdot r$ en $\mathbb{Z}/p\mathbb{Z}$ usando que $(c : \mathbb{Z}/p\mathbb{Z}) \ne 0$:
+\begin{align*}
+  (c : \mathbb{Z}/p\mathbb{Z})^2 \cdot (r \cdot r)
+  &= \bigl((c : \mathbb{Z}/p\mathbb{Z}) \cdot r\bigr)^2 = \bigl(4 (L_0 : \mathbb{Z}/p\mathbb{Z})\bigr)^2\\
+  &= 16 (L_0 : \mathbb{Z}/p\mathbb{Z})^2 = 2 \cdot \bigl(8 (L_0 : \mathbb{Z}/p\mathbb{Z})^2\bigr)\\
+  &= 2 \cdot (c : \mathbb{Z}/p\mathbb{Z})^2 (N_* : \mathbb{Z}/p\mathbb{Z})\\
+  &= (c : \mathbb{Z}/p\mathbb{Z})^2 \cdot \bigl(2 (N_* : \mathbb{Z}/p\mathbb{Z})\bigr).
+\end{align*}
+Cancelando el factor no nulo $(c : \mathbb{Z}/p\mathbb{Z})^2$ en el cuerpo $\mathbb{Z}/p\mathbb{Z}$ (en Lean 4, \texttt{field\_simp [hc\_ne]} seguido de \texttt{linear\_combination -2 * hZ}), obtenemos
+\[
+  r \cdot r = (2 : \mathbb{Z}/p\mathbb{Z}) \cdot (N_* : \mathbb{Z}/p\mathbb{Z}).
+\]
+Por definici\'on de $\mathrm{IsSquare}$ en un monoide multiplicativo ($\mathrm{IsSquare}(x) \iff \exists r, x = r \cdot r$), queda demostrado $\mathrm{IsSquare}((2 : \mathbb{Z}/p\mathbb{Z}) \cdot (N_* : \mathbb{Z}/p\mathbb{Z}))$.
+
+Particularizando a $c = 17$ (donde $c^2 = 289$ en $\mathbb{Z}/p\mathbb{Z}$), queda demostrado el Teorema \#1176 (\path{obstruccion_cuadratica_primo_divide_G_m0_nueve}).
+
+\section{Paso 3: Ra\'iz expl\'icita no nula y obstrucci\'on $p \nmid L_0$ (Motor 1)}
+
+Manteniendo las hip\'otesis (H1)--(H4) del Teorema \#1176 (en particular $p \ne 2$ y $p \ne 17$) y tomando $r = 4 (L_0 : \mathbb{Z}/p\mathbb{Z}) / 17 \in \mathbb{Z}/p\mathbb{Z}$:
+
+\begin{enumerate}
+  \item \textbf{Relaci\'on lineal $17 r = 4 L_0$:} como $(17 : \mathbb{Z}/p\mathbb{Z}) \ne 0$, la cancelaci\'on de divisi\'on en el cuerpo $\mathbb{Z}/p\mathbb{Z}$ (\path{mul_div_cancel₀}) entrega inmediatamente
+  \[
+    (17 : \mathbb{Z}/p\mathbb{Z}) \cdot r = 4 (L_0 : \mathbb{Z}/p\mathbb{Z}).
+  \]
+  \item \textbf{Ecuaci\'on cuadr\'atica $r^2 = 2 N_*$:} ya probada en el Paso 2.
+  \item \textbf{No anulaci\'on $r \ne 0$:} si fuese $r = 0$, entonces $0 = r \cdot r = (2 : \mathbb{Z}/p\mathbb{Z}) \cdot (N_* : \mathbb{Z}/p\mathbb{Z})$. Sin embargo, por el Paso 1, $(2 : \mathbb{Z}/p\mathbb{Z}) \ne 0$ y $(N_* : \mathbb{Z}/p\mathbb{Z}) \ne 0$. Al carecer el cuerpo $\mathbb{Z}/p\mathbb{Z}$ de divisores de cero (\path{mul_ne_zero}), su producto no puede ser nulo. Luego $r \ne 0$.
+  \item \textbf{Obstrucci\'on $p \nmid L_0$:} supongamos por contradicci\'on que $p \mid L_0$. Entonces $(L_0 : \mathbb{Z}/p\mathbb{Z}) = 0$, y por la relaci\'on lineal del punto 1 resulta
+  \[
+    (17 : \mathbb{Z}/p\mathbb{Z}) \cdot r = 4 \cdot 0 = 0.
+  \]
+  Como $(17 : \mathbb{Z}/p\mathbb{Z}) \ne 0$ en el cuerpo $\mathbb{Z}/p\mathbb{Z}$, se fuerza $r = 0$, en contradicci\'on con $r \ne 0$. Por tanto $p \nmid L_0$.
+\end{enumerate}
+
+Esto demuestra completamente \path{refinamiento_raiz_explicita_y_no_dvd_L0}.
+
+\section{Paso 4: Exclusiones sobre la escalera $\{5, 29, 37, 41\}$ (Motor 2)}
+
+Fijemos $G, L_0, N_* \in \mathbb{N}$ con $G^2 + 8 L_0^2 = 289 N_*$ y $\mathrm{Nat.Coprime}(G, N_*)$. Para cada uno de los cuatro primos de escape $p \in \{5, 29, 37, 41\}$, verificamos primero los conjuntos de cuadrados en $\mathbb{Z}/p\mathbb{Z}$:
+
+\begin{itemize}
+  \item \textbf{Caso $p = 5$:} los cuadrados en $\mathbb{Z}/5\mathbb{Z}$ son $\{0, 1, 4\}$. Si $n \in \{1, 4\}$ (cuadrado no nulo), entonces $2n \in \{2, 3\}$, ninguno de los cuales es cuadrado (\path{no_2_mul_sq_5}). Si adem\'as fuese $5 \mid G$, el Teorema \#1176 (con $5$ primo, $5 \ne 2$, $5 \ne 17$) dar\'ia $\mathrm{IsSquare}(2 N_* \bmod 5)$ y $N_* \not\equiv 0 \pmod 5$, contradiciendo $\mathrm{IsSquare}(N_* \bmod 5)$. Luego $\mathrm{IsSquare}(N_* \bmod 5) \implies 5 \nmid G$.
+
+  \item \textbf{Caso $p = 29$:} los cuadrados no nulos en $\mathbb{Z}/29\mathbb{Z}$ son los $14$ elementos
+  \[
+    \{1, 4, 5, 6, 7, 9, 13, 16, 20, 22, 23, 24, 25, 28\}.
+  \]
+  Como $2$ no pertenece a este conjunto, multiplicar cualquier cuadrado no nulo $n$ por $2$ produce un no cuadrado en $\mathbb{Z}/29\mathbb{Z}$ (\path{no_2_mul_sq_29}). Aplicando el Teorema \#1176 a $p = 29$ se obtiene $\mathrm{IsSquare}(N_* \bmod 29) \implies 29 \nmid G$.
+
+  \item \textbf{Caso $p = 37$:} los cuadrados no nulos en $\mathbb{Z}/37\mathbb{Z}$ son los $18$ elementos
+  \[
+    \{1, 3, 4, 7, 9, 10, 11, 12, 16, 21, 25, 26, 27, 28, 30, 33, 34, 36\}.
+  \]
+  De nuevo $2$ es no cuadrado en $\mathbb{Z}/37\mathbb{Z}$, de modo que $2n$ es no cuadrado para todo cuadrado no nulo $n$ (\path{no_2_mul_sq_37}). Aplicando el Teorema \#1176 a $p = 37$ se concluye $\mathrm{IsSquare}(N_* \bmod 37) \implies 37 \nmid G$.
+
+  \item \textbf{Caso $p = 41$:} aqu\'i $17^2 = 289 = 7 \cdot 41 + 2 \equiv 2 \pmod{41}$, luego $2$ \emph{es} cuadrado en $\mathbb{Z}/41\mathbb{Z}$. En consecuencia, si $n \in \mathbb{Z}/41\mathbb{Z}$ es no cuadrado, entonces $2n$ tambi\'en es no cuadrado (\path{no_2_mul_nsq_41}; pues si $2n = y^2$, entonces $n = (y / 17)^2$ ser\'ia cuadrado). Aplicando el Teorema \#1176 a $p = 41$ resulta $\neg\mathrm{IsSquare}(N_* \bmod 41) \implies 41 \nmid G$.
+\end{itemize}
+
+\section{Paso 5: Testigos exactos de necesidad y comprobaci\'on en SymPy (Motor 4)}
+
+Probamos en aritm\'etica exacta que ninguna de las hip\'otesis $p \ne 17$ ni $\mathrm{Nat.Coprime}(G, N_*)$ puede omitirse:
+
+\begin{enumerate}
+  \item \textbf{Testigo sin $p \ne 17$:} t\'omese $(p, G, L_0, N_*) = (17, 17, 51, 73)$. Calculamos ambos miembros de la ecuaci\'on:
+  \begin{align*}
+    G^2 + 8 L_0^2 &= 17^2 + 8 \cdot 51^2 = 289 + 8 \cdot 2\,601 = 289 + 20\,808 = 21\,097,\\
+    289 N_* &= 289 \cdot 73 = 21\,097.
+  \end{align*}
+  Adem\'as, $73 = 4 \cdot 17 + 5$ es coprimo con $17$ ($\mathrm{Nat.Coprime}(17, 73)$) y $17 \mid 17$. Sin embargo,
+  \[
+    2 N_* = 2 \cdot 73 = 146 = 8 \cdot 17 + 10 \equiv 10 \pmod{17}.
+  \]
+  Evaluando los cuadrados de todos los elementos de $\mathbb{Z}/17\mathbb{Z}$ se obtiene el conjunto $\{0, 1, 2, 4, 8, 9, 13, 15, 16\}$, que no contiene a $10$. Por tanto $\neg\mathrm{IsSquare}(2 \cdot 73 \text{ en } \mathbb{Z}/17\mathbb{Z})$.
+
+  \item \textbf{Testigo sin $\mathrm{Nat.Coprime}(G, N_*)$:} t\'omese $(p, G, L_0, N_*) = (5, 85, 85, 225)$. Entonces:
+  \begin{align*}
+    G^2 + 8 L_0^2 &= 85^2 + 8 \cdot 85^2 = 9 \cdot 7\,225 = 65\,025,\\
+    289 N_* &= 289 \cdot 225 = 65\,025.
+  \end{align*}
+  Se cumplen $p = 5$ primo ($5 \ne 2$, $5 \ne 17$) y $5 \mid 85$ ($85 = 5 \cdot 17$), pero $225 = 5 \cdot 45$, luego $(225 : \mathbb{Z}/5\mathbb{Z}) = 0$, violando la conclusi\'on $(N_* : \mathbb{Z}/p\mathbb{Z}) \ne 0$.
+\end{enumerate}
+
+El script independiente \path{PRUEBAS/verificar_teorema_1176_sympy.py} valid\'o ambos testigos, la identidad simb\'olica $2(G^2 + 8 L_0^2 - 289 N_*) = 2 G^2 + (4 L_0)^2 - 17^2 (2 N_*)$, los cuatro s\'imbolos de Legendre $(2/p)$ y $190$ divisores primos impares $p \ne 17$ de soluciones exactas con $1 \le G, L_0 < 200$ (\texttt{TEOREMA\_1176\_SYMPY\_OK}).
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete Lake \path{Teorema1176ObstruccionM0Nueve} compila en serie (\path{LEAN_NUM_THREADS=1}, \texttt{-j 1}) con \path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, cero errores, cero advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \path{native_decide} y \path{LEAN_ACTIVOS: 0}:
+
+\begin{itemize}
+  \item Extracto puro (\path{Teorema1176ObstruccionM0Nueve.lean}): declara \path{obstruccion_cuadratica_primo_divide_G_m0_nueve} en el m\'odulo \path{Seccion8_82}, con axiomas [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item M\'odulo verificado (\path{Teorema1176ObstruccionM0NueveVerificado.lean}): implementa los Pasos 1--5 y el Teorema Maestro (\path{CuadradosMagicos3x3.Teorema1176.teorema_1176_maestro}), con auditor\'ia completa de \texttt{\#print axioms}:
+\end{itemize}
+
+\begin{enumerate}
+  \item \path{obstruccion_cuadratica_primo_divide_G_m0_nueve}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{refinamiento_raiz_explicita_y_no_dvd_L0}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{exclusiones_escalera_5_29_37_41}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{generalizacion_obstruccion_cuadratica_m0_nueve}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{necesidad_hipotesis_teorema_1176}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{teorema_1176_maestro}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+\end{enumerate}
+
+\paragraph{Cierre de alcance.}
+Queda demostrada y formalmente certificada en Lean 4.36.0 + Mathlib la totalidad del Teorema \#1176 de MILO (\path{obstruccion_cuadratica_primo_divide_G_m0_nueve}) y sus cuatro motores estructurales sobre la obstrucci\'on cuadr\'atica en el sector $m_0 = 9$ de la Secci\'on 8.82. El cierre global de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para centros con $\omega(E) \ge 4$ permanecen fuera del alcance de este teorema individual.
+
+\end{document}

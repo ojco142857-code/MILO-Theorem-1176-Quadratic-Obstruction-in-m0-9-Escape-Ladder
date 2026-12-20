@@ -1,0 +1,62 @@
+========================================================================
+ACTA DE VERIFICACION FORMAL EN LEAN 4.36.0 + MATHLIB
+Teorema #1176 de MILO — obstruccion_cuadratica_primo_divide_G_m0_nueve
+========================================================================
+
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-19 19:56:42
+Indice Maestro de MILO: #1176 (Seccion 8.82)
+Fuente original: FORMAL_N3/EscaleraEscapeM0NueveYUno_8_82.lean (lineas 60--85)
+Paquete Lake: Teorema1176ObstruccionM0Nueve
+Toolchain: leanprover/lean4:v4.36.0
+Mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+1. PARAMETROS DE COMPILACION SERIAL
+-----------------------------------
+- LEAN_NUM_THREADS = 1
+- Bandera de compilacion: lake env lean -j 1
+- Procesos lean remanentes al finalizar: LEAN_ACTIVOS: 0
+- Archivo 1 (extracto puro): Teorema1176ObstruccionM0Nueve.lean -> EXIT_CODE_1 = 0
+- Archivo 2 (verificado con motores): Teorema1176ObstruccionM0NueveVerificado.lean -> EXIT_CODE_2 = 0
+- Errores: 0
+- Advertencias: 0
+- Ocurrencias de sorry: 0
+- Ocurrencias de sorryAx: 0
+- Ocurrencias de native_decide: 0
+
+2. AUDITORIA DE AXIOMAS (#print axioms)
+---------------------------------------
+Archivo 1 (Teorema1176ObstruccionM0Nueve.lean):
+- CuadradosMagicos3x3.Nivel3.Seccion8_82.obstruccion_cuadratica_primo_divide_G_m0_nueve
+  axioms: [propext, Classical.choice, Quot.sound]
+
+Archivo 2 (Teorema1176ObstruccionM0NueveVerificado.lean):
+- CuadradosMagicos3x3.Teorema1176.obstruccion_cuadratica_primo_divide_G_m0_nueve
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema1176.refinamiento_raiz_explicita_y_no_dvd_L0
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema1176.exclusiones_escalera_5_29_37_41
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema1176.generalizacion_obstruccion_cuadratica_m0_nueve
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema1176.necesidad_hipotesis_teorema_1176
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema1176.teorema_1176_maestro
+  axioms: [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACION ARITMETICA INDEPENDIENTE EN SYMPY
+-------------------------------------------------
+- Script: PRUEBAS/verificar_teorema_1176_sympy.py
+- Identidad 2*(G^2 + 8*L0^2 - 289*N_*) = 2*G^2 + (4*L0)^2 - 17^2*(2*N_*): OK
+- Caracter cuadratico de 2 en {5, 29, 37, 41}: OK
+- Testigos de necesidad (17, 17, 51, 73) y (5, 85, 85, 225): OK
+- Barrido acotado de 190 divisores primos impares p != 17: OK
+- Estado final: TEOREMA_1176_SYMPY_OK
+
+4. DELIMITACION HONESTA DEL ALCANCE
+-----------------------------------
+Certifica incondicionalmente la obstruccion cuadratica universal del
+Teorema #1176, su raiz explicita con p ∤ L0, las exclusiones sobre
+{5, 29, 37, 41} y la necesidad de sus hipotesis en la Seccion 8.82.
+No cierra globalmente N3 ni resuelve 9/9 para omega(E) >= 4.
+========================================================================
